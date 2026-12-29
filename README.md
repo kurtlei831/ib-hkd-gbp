@@ -12,7 +12,8 @@ Interactive Brokers (**IBKR**) `GBP.HKD` spot FX buy calculator web app — calc
   - **IDEALPRO vs. Odd Lot Indicator**: Automatically flags whether your GBP order quantity meets IBKR's `20,000 GBP` IDEALPRO standard threshold or routes as an Odd Lot.
   - **Cash-Inclusive vs. Separate Commission**: Avoid negative HKD cash balances in Cash accounts by deducting commission inside your HKD budget.
 - **Bilingual Language Pack**: Traditional Chinese (`zh-HK`, default) and English (`en`) via [`i18n.js`](./i18n.js).
-- **Light & Dark Mode**: Instant theme toggle with saved preference.
+- **Light & Dark Mode**: Instant theme toggle with saved preference and matching mobile browser `theme-color`.
+- **iPhone Home Screen App Icon (PWA)**: Includes `apple-touch-icon` (`180×180`, `152×152`), `manifest.webmanifest`, and browser favicons for a native-looking Home Screen bookmark logo on iOS Safari.
 - **Limit Price Ladder & Scenario Comparison**: Compare nearby limit prices (`±0.05` / `±0.10`) and pin multiple commission/rate scenarios side by side.
 
 ## Run Locally

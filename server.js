@@ -10,6 +10,8 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
@@ -20,6 +22,14 @@ const STATIC_FILES = new Map([
   ['/styles.css', 'styles.css'],
   ['/i18n.js', 'i18n.js'],
   ['/app.js', 'app.js'],
+  ['/manifest.webmanifest', 'manifest.webmanifest'],
+  ['/apple-touch-icon.png', 'apple-touch-icon.png'],
+  ['/apple-touch-icon-precomposed.png', 'apple-touch-icon.png'],
+  ['/apple-touch-icon-152x152.png', 'apple-touch-icon-152x152.png'],
+  ['/icon-192.png', 'icon-192.png'],
+  ['/icon-512.png', 'icon-512.png'],
+  ['/favicon-32x32.png', 'favicon-32x32.png'],
+  ['/favicon.svg', 'favicon.svg'],
 ]);
 
 const server = http.createServer((req, res) => {

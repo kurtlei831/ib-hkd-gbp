@@ -379,6 +379,10 @@
   function applyTheme(theme) {
     state.theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = state.theme;
+    const themeColorMeta = document.getElementById('theme-color-meta');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', state.theme === 'dark' ? '#0b1016' : '#f4f3ee');
+    }
     el.themeSwitcher.querySelectorAll('[data-theme-value]').forEach((btn) => {
       const active = btn.dataset.themeValue === state.theme;
       btn.classList.toggle('is-active', active);
