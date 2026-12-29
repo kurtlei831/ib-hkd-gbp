@@ -1,0 +1,12 @@
+{
+  "name": "ib-hkd-gbp",
+  "version": "1.0.0",
+  "description": "Interactive Brokers (IBKR) GBP.HKD buy quantity, limit price, and FX commission calculator with zh-HK/EN and Dark Mode",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
