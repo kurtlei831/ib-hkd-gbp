@@ -216,6 +216,7 @@
     precision: 0,
     scenarios: [],
     scenarioSeq: 1,
+    baselineScenarioId: null,
   };
 
   const el = {
@@ -272,6 +273,7 @@
     pinScenarioBtn: document.getElementById('pin-scenario-btn'),
     sensitivityTbody: document.getElementById('sensitivity-tbody'),
     scenariosEmpty: document.getElementById('scenarios-empty'),
+    scenariosSummary: document.getElementById('scenarios-summary'),
     scenariosTableWrap: document.getElementById('scenarios-table-wrap'),
     scenariosTbody: document.getElementById('scenarios-tbody'),
     clearScenariosBtn: document.getElementById('clear-scenarios-btn'),
@@ -560,20 +562,61 @@
     el.clearScenariosBtn.classList.toggle('is-hidden', !hasItems);
 
     if (!hasItems) {
+      el.scenariosSummary.classList.add('is-hidden');
+      el.scenariosSummary.textContent = '';
       el.scenariosTbody.innerHTML = '';
       return;
     }
 
     let bestEffective = Infinity;
+    let maxGbpItem = list[0];
+    let minGbpItem = list[0];
     list.forEach((item) => {
       if (item.effectiveRate < bestEffective) {
         bestEffective = item.effectiveRate;
       }
+      if (item.gbpQuantity > maxGbpItem.gbpQuantity) {
+        maxGbpItem = item;
+      }
+      if (item.gbpQuantity < minGbpItem.gbpQuantity) {
+        minGbpItem = item;
+      }
     });
+
+    // Resolve active baseline scenario (defaults to highest GBP scenario)
+    let baselineItem = list.find((item) => item.id === state.baselineScenarioId);
+    if (!baselineItem) {
+      baselineItem = maxGbpItem;
+      state.baselineScenarioId = null;
+    }
+
+    // Best-vs-worst GBP spread banner when 2+ scenarios exist
+    if (list.length >= 2) {
+      const spreadGbp = maxGbpItem.gbpQuantity - minGbpItem.gbpQuantity;
+      const summaryPrecision = Math.max(maxGbpItem.precision, minGbpItem.precision);
+      if (spreadGbp > 1e-9) {
+        const bestName = maxGbpItem.customLabel || p.defaultScenarioName(maxGbpItem.seq);
+        const worstName = minGbpItem.customLabel || p.defaultScenarioName(minGbpItem.seq);
+        const hkdEq = spreadGbp * maxGbpItem.targetRate;
+        el.scenariosSummary.textContent = p.scenarioSpreadSummary(
+          bestName,
+          worstName,
+          formatNumber(spreadGbp, summaryPrecision),
+          formatNumber(hkdEq, 2)
+        );
+      } else {
+        el.scenariosSummary.textContent = p.scenarioSpreadZero;
+      }
+      el.scenariosSummary.classList.remove('is-hidden');
+    } else {
+      el.scenariosSummary.classList.add('is-hidden');
+      el.scenariosSummary.textContent = '';
+    }
 
     el.scenariosTbody.innerHTML = list
       .map((item) => {
         const isBest = list.length > 1 && Math.abs(item.effectiveRate - bestEffective) < 1e-6;
+        const isBaseline = list.length > 1 && item.id === baselineItem.id;
         const displayLabel = item.customLabel || p.defaultScenarioName(item.seq);
         const deductionTag = item.feeMode === 'none'
           ? ''
@@ -581,18 +624,35 @@
             ? p.deductionTagIncluded
             : p.deductionTagExtra;
         const feeSummary = describeFeeSetting(item);
+
+        let diffCellHtml = '<span class="delta-zero">—</span>';
+        if (list.length > 1) {
+          if (isBaseline) {
+            diffCellHtml = `<span class="baseline-badge">${escapeHtml(p.baselineBadge)}</span>`;
+          } else {
+            const gbpDiff = item.gbpQuantity - baselineItem.gbpQuantity;
+            const diffPrecision = Math.max(item.precision, baselineItem.precision);
+            const diffClass = gbpDiff > 1e-9 ? 'delta-pos' : gbpDiff < -1e-9 ? 'delta-neg' : 'delta-zero';
+            const diffStr = Math.abs(gbpDiff) < 1e-9
+              ? '£0'
+              : formatSigned(gbpDiff, diffPrecision, '£');
+            diffCellHtml = `<span class="${diffClass}">${escapeHtml(diffStr)}</span>`;
+          }
+        }
+
         return `
-          <tr>
+          <tr class="scenario-row ${isBaseline ? 'is-baseline' : ''}" data-scenario-id="${item.id}" title="${escapeHtml(p.scenarioRowTitle(displayLabel))}">
             <td>
               <strong>${escapeHtml(displayLabel)}</strong>
               ${isBest ? `<span class="best-badge">${escapeHtml(p.bestRateBadge)}</span>` : ''}
             </td>
-            <td class="num-col">HK$ ${formatNumber(item.totalOutlayHkd, 2)}</td>
+            <td class="num-col"><strong>£${formatNumber(item.gbpQuantity, item.precision)}</strong></td>
+            <td class="num-col">${diffCellHtml}</td>
+            <td class="num-col">${formatNumber(item.effectiveRate, 4)}</td>
             <td class="num-col">${formatNumber(item.targetRate, 4)}</td>
             <td>${escapeHtml(feeSummary)}${escapeHtml(deductionTag)}</td>
             <td class="num-col">HK$ ${formatNumber(item.actualFeeHkd, 2)}</td>
-            <td class="num-col"><strong>£${formatNumber(item.gbpQuantity, item.precision)}</strong></td>
-            <td class="num-col">${formatNumber(item.effectiveRate, 4)}</td>
+            <td class="num-col">HK$ ${formatNumber(item.totalOutlayHkd, 2)}</td>
             <td class="action-col">
               <button type="button" class="row-remove-btn" data-remove-id="${item.id}" aria-label="${escapeHtml(p.removeScenarioAria(displayLabel))}">${escapeHtml(p.removeBtn)}</button>
             </td>
@@ -970,15 +1030,27 @@
   });
 
   el.scenariosTbody.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-remove-id]');
-    if (!btn) return;
-    const id = Number(btn.dataset.removeId);
-    state.scenarios = state.scenarios.filter((s) => s.id !== id);
+    const removeBtn = e.target.closest('[data-remove-id]');
+    if (removeBtn) {
+      const id = Number(removeBtn.dataset.removeId);
+      state.scenarios = state.scenarios.filter((s) => s.id !== id);
+      if (state.baselineScenarioId === id) {
+        state.baselineScenarioId = null;
+      }
+      renderScenarios();
+      return;
+    }
+    const row = e.target.closest('tr[data-scenario-id]');
+    if (!row || state.scenarios.length < 2) return;
+    const id = Number(row.dataset.scenarioId);
+    if (!Number.isFinite(id)) return;
+    state.baselineScenarioId = id;
     renderScenarios();
   });
 
   el.clearScenariosBtn.addEventListener('click', () => {
     state.scenarios = [];
+    state.baselineScenarioId = null;
     renderScenarios();
   });
 

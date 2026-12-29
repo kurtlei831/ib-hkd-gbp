@@ -1137,6 +1137,43 @@ input {
   vertical-align: middle;
 }
 
+.baseline-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.scenarios-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-deep);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.scenario-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.scenario-row:hover {
+  background: var(--bg-subtle);
+}
+
+.scenario-row.is-baseline {
+  background: var(--accent-soft);
+}
+
 .row-remove-btn {
   border: 0;
   background: transparent;

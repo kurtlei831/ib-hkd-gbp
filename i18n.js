@@ -122,12 +122,18 @@
       clearAllBtn: '清空全部',
       scenariosEmpty: '未有對比方案。喺上面撳「加入對比」，即可比較唔同限價同佣金模式嘅實際到手英鎊。',
       colScenario: '方案',
+      colGbpDiff: 'GBP 差價',
       colOutlay: '總支出 (HKD)',
       colRateShort: 'Limit Price',
       colFeeSetting: '佣金模式',
       colAction: '操作',
       bestRateBadge: '最抵匯率',
+      baselineBadge: '基準',
       removeBtn: '移除',
+      scenarioRowTitle: (label) => `撳此行將「${label}」設為 GBP 差價對比基準`,
+      scenarioSpreadSummary: (bestName, worstName, gbpDiffStr, hkdEqStr) =>
+        `最高（${bestName}）比最低（${worstName}）多拎 +£${gbpDiffStr}（約 HK$ ${hkdEqStr}）· 撳任何一行可切換差價基準`,
+      scenarioSpreadZero: '各方案可買入 GBP 數量相同（差價 £0）',
 
       defaultScenarioName: (n) => `方案 ${n}`,
       heroCaption: (rateStr, feeMode, deductionMode) => {
@@ -304,12 +310,18 @@
       clearAllBtn: 'Clear All',
       scenariosEmpty: 'No scenarios pinned yet. Click "Add to Compare" above to compare different Limit Prices and commission modes.',
       colScenario: 'Scenario',
+      colGbpDiff: 'GBP Diff',
       colOutlay: 'Total Outlay (HKD)',
       colRateShort: 'Limit Price',
       colFeeSetting: 'Commission Mode',
       colAction: 'Action',
       bestRateBadge: 'Best Rate',
+      baselineBadge: 'Baseline',
       removeBtn: 'Remove',
+      scenarioRowTitle: (label) => `Click to set "${label}" as GBP diff baseline`,
+      scenarioSpreadSummary: (bestName, worstName, gbpDiffStr, hkdEqStr) =>
+        `Highest (${bestName}) beats lowest (${worstName}) by +£${gbpDiffStr} (≈ HK$ ${hkdEqStr}) · Click any row to switch baseline`,
+      scenarioSpreadZero: 'All scenarios yield the same GBP quantity (£0 difference)',
 
       defaultScenarioName: (n) => `Scenario ${n}`,
       heroCaption: (rateStr, feeMode, deductionMode) => {
