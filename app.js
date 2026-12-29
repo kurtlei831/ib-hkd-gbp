@@ -538,10 +538,10 @@
         return `
           <tr class="sens-row ${isCurrent ? 'is-current' : ''}" data-rate="${rateStr}" tabindex="0" title="${escapeHtml(p.sensitivityRowTitle(rateStr))}">
             <td>${formatNumber(candidateRate, 4)}</td>
-            <td>${deltaLabel}</td>
+            <td class="hide-sm">${deltaLabel}</td>
             <td class="num-col"><strong>£${formatNumber(sim.gbpQuantity, state.precision)}</strong></td>
             <td class="num-col ${diffClass}">${escapeHtml(diffText)}</td>
-            <td class="num-col">HK$ ${formatNumber(sim.actualFeeHkd, 2)}</td>
+            <td class="num-col hide-sm">HK$ ${formatNumber(sim.actualFeeHkd, 2)}</td>
             <td class="num-col">${formatNumber(sim.effectiveRate, 4)}</td>
           </tr>
         `;
