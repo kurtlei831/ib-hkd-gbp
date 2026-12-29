@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
   <div class="page-shell">
@@ -67,14 +67,14 @@
           </div>
           <div class="chart-controls">
             <div class="chart-mode-switcher" id="chart-mode-switcher" role="group" data-i18n-aria="chartModeAria" aria-label="切換圖表模式">
-              <button type="button" class="toggle-seg-btn is-active" data-chart-mode="overview" aria-pressed="true" data-i18n="chartModeOverview">走勢圖</button>
-              <button type="button" class="toggle-seg-btn" data-chart-mode="advanced" aria-pressed="false" data-i18n="chartModeAdvanced">專業 K 線</button>
+              <button type="button" class="toggle-seg-btn is-active" data-chart-mode="advanced" aria-pressed="true" data-i18n="chartModeAdvanced">專業 K 線</button>
+              <button type="button" class="toggle-seg-btn" data-chart-mode="overview" aria-pressed="false" data-i18n="chartModeOverview">走勢圖</button>
             </div>
             <button type="button" id="toggle-chart-btn" class="ghost-btn" aria-expanded="true" data-i18n="chartCollapse">收起</button>
           </div>
         </div>
         <div class="chart-body" id="chart-body">
-          <div class="tv-chart-host" id="tv-chart-host"></div>
+          <div class="tv-chart-host is-advanced" id="tv-chart-host"></div>
           <div class="chart-attribution">
             <a href="https://www.tradingview.com/symbols/GBPHKD/" target="_blank" rel="noopener noreferrer" data-i18n="chartFallbackLink">於 TradingView 開啟 GBP.HKD 即時圖表</a>
           </div>
@@ -424,7 +424,7 @@
     </main>
   </div>
 
-  <script src="/i18n.js?v=3"></script>
-  <script src="/app.js?v=3"></script>
+  <script src="/i18n.js?v=4"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>

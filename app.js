@@ -199,7 +199,7 @@
   const state = {
     lang: i18nApi.DEFAULT_LANG,
     theme: loadInitialTheme(),
-    chartMode: 'overview', // 'overview' | 'advanced'
+    chartMode: 'advanced', // 'advanced' | 'overview'
     chartCollapsed: false,
     hkdBudget: 200000,
     targetRate: 9.85,
