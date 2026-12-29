@@ -47,6 +47,30 @@
     </header>
 
     <main class="calculator-layout">
+      <!-- Top Full-Width: Real-Time GBP.HKD Live Chart -->
+      <section class="panel full-width-panel chart-panel" id="chart-panel" data-i18n-aria="chartSectionAria" aria-label="GBP.HKD 即時走勢圖">
+        <div class="chart-header">
+          <div class="chart-title-wrap">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2 class="chart-heading" data-i18n="chartTitle">GBP.HKD 即時走勢</h2>
+            <span class="chart-meta" data-i18n="chartSubtitle">即時參考匯率 · HKT (UTC+8)</span>
+          </div>
+          <div class="chart-controls">
+            <div class="chart-mode-switcher" id="chart-mode-switcher" role="group" data-i18n-aria="chartModeAria" aria-label="切換圖表模式">
+              <button type="button" class="toggle-seg-btn is-active" data-chart-mode="overview" aria-pressed="true" data-i18n="chartModeOverview">走勢圖</button>
+              <button type="button" class="toggle-seg-btn" data-chart-mode="advanced" aria-pressed="false" data-i18n="chartModeAdvanced">專業 K 線</button>
+            </div>
+            <button type="button" id="toggle-chart-btn" class="ghost-btn" aria-expanded="true" data-i18n="chartCollapse">收起</button>
+          </div>
+        </div>
+        <div class="chart-body" id="chart-body">
+          <div class="tv-chart-host" id="tv-chart-host"></div>
+          <div class="chart-attribution">
+            <a href="https://www.tradingview.com/symbols/GBPHKD/" target="_blank" rel="noopener noreferrer" data-i18n="chartFallbackLink">於 TradingView 開啟 GBP.HKD 即時圖表</a>
+          </div>
+        </div>
+      </section>
+
       <!-- Left Column: IBKR Order Parameters -->
       <section class="panel input-panel" data-i18n-aria="inputPanelAria" aria-label="IBKR 落單參數設定">
         <div class="field-group">

@@ -199,6 +199,8 @@
   const state = {
     lang: i18nApi.DEFAULT_LANG,
     theme: loadInitialTheme(),
+    chartMode: 'overview', // 'overview' | 'advanced'
+    chartCollapsed: false,
     hkdBudget: 200000,
     targetRate: 9.85,
     feeMode: 'ibkr',
@@ -220,6 +222,10 @@
     metaDescription: document.getElementById('meta-description'),
     themeSwitcher: document.getElementById('theme-switcher'),
     langSwitcher: document.getElementById('lang-switcher'),
+    chartModeSwitcher: document.getElementById('chart-mode-switcher'),
+    toggleChartBtn: document.getElementById('toggle-chart-btn'),
+    chartBody: document.getElementById('chart-body'),
+    tvChartHost: document.getElementById('tv-chart-host'),
     hkdInput: document.getElementById('hkd-amount'),
     clearHkdBtn: document.getElementById('clear-hkd-btn'),
     rateInput: document.getElementById('target-rate'),
@@ -273,9 +279,101 @@
 
   let latestResult = null;
   let copyTimer = null;
+  let renderedChartSignature = '';
 
   function pack() {
     return i18nApi.getPack(state.lang);
+  }
+
+  function syncChartControls() {
+    const p = pack();
+    el.chartBody.classList.toggle('is-hidden', state.chartCollapsed);
+    el.toggleChartBtn.textContent = state.chartCollapsed ? p.chartExpand : p.chartCollapse;
+    el.toggleChartBtn.setAttribute('aria-expanded', String(!state.chartCollapsed));
+    el.chartModeSwitcher.querySelectorAll('[data-chart-mode]').forEach((btn) => {
+      const active = btn.dataset.chartMode === state.chartMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    el.tvChartHost.classList.toggle('is-advanced', state.chartMode === 'advanced');
+  }
+
+  function renderChartWidget() {
+    syncChartControls();
+    if (state.chartCollapsed || !el.tvChartHost) return;
+
+    const tvLocale = state.lang === 'zh-HK' ? 'zh_TW' : 'en';
+    const tvTheme = state.theme === 'dark' ? 'dark' : 'light';
+    const signature = `${state.chartMode}|${tvTheme}|${tvLocale}`;
+    if (renderedChartSignature === signature) return;
+    renderedChartSignature = signature;
+
+    el.tvChartHost.innerHTML = '';
+
+    const container = document.createElement('div');
+    container.className = 'tradingview-widget-container';
+    container.style.width = '100%';
+    container.style.height = '100%';
+
+    const widgetNode = document.createElement('div');
+    widgetNode.className = 'tradingview-widget-container__widget';
+    widgetNode.style.width = '100%';
+    widgetNode.style.height = '100%';
+    container.appendChild(widgetNode);
+
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.async = true;
+
+    if (state.chartMode === 'advanced') {
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.textContent = JSON.stringify({
+        autosize: true,
+        symbol: 'FX_IDC:GBPHKD',
+        interval: '15',
+        timezone: 'Asia/Hong_Kong',
+        theme: tvTheme,
+        style: '1',
+        locale: tvLocale,
+        allow_symbol_change: false,
+        calendar: false,
+        hide_volume: true,
+        support_host: 'https://www.tradingview.com',
+      });
+    } else {
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
+      script.textContent = JSON.stringify({
+        symbols: [['GBP.HKD', 'FX_IDC:GBPHKD|1D']],
+        chartOnly: false,
+        width: '100%',
+        height: '100%',
+        locale: tvLocale,
+        colorTheme: tvTheme,
+        autosize: true,
+        showVolume: false,
+        showMA: false,
+        hideDateRanges: false,
+        hideMarketStatus: false,
+        hideSymbolLogo: false,
+        scalePosition: 'right',
+        scaleMode: 'Normal',
+        fontFamily: '-apple-system, BlinkMacSystemFont, PingFang HK, Noto Sans TC, sans-serif',
+        fontSize: '11',
+        noTimeScale: false,
+        valuesTracking: '1',
+        changeMode: 'price-and-percent',
+        chartType: 'area',
+        lineWidth: 2,
+        lineType: 0,
+        dateRanges: ['1d|5', '1w|30', '1m|60', '3m|240', '12m|1D', '60m|1W'],
+        lineColor: tvTheme === 'dark' ? '#18a57d' : '#0f5c4a',
+        topColor: tvTheme === 'dark' ? 'rgba(24, 165, 125, 0.28)' : 'rgba(15, 92, 74, 0.22)',
+        bottomColor: tvTheme === 'dark' ? 'rgba(24, 165, 125, 0.02)' : 'rgba(15, 92, 74, 0.02)',
+      });
+    }
+
+    container.appendChild(script);
+    el.tvChartHost.appendChild(container);
   }
 
   function applyTheme(theme) {
@@ -291,6 +389,7 @@
     } catch {
       // Ignore storage errors
     }
+    renderChartWidget();
   }
 
   function applyStaticTranslations() {
@@ -622,6 +721,7 @@
     state.lang = lang;
     clearTimeout(copyTimer);
     applyStaticTranslations();
+    renderChartWidget();
     render();
     renderScenarios();
   }
@@ -637,6 +737,23 @@
     const btn = e.target.closest('[data-lang]');
     if (!btn) return;
     setLanguage(btn.dataset.lang);
+  });
+
+  el.chartModeSwitcher.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-chart-mode]');
+    if (!btn) return;
+    const mode = btn.dataset.chartMode;
+    if (mode !== 'overview' && mode !== 'advanced') return;
+    state.chartMode = mode;
+    if (state.chartCollapsed) {
+      state.chartCollapsed = false;
+    }
+    renderChartWidget();
+  });
+
+  el.toggleChartBtn.addEventListener('click', () => {
+    state.chartCollapsed = !state.chartCollapsed;
+    renderChartWidget();
   });
 
   el.hkdInput.addEventListener('input', () => {

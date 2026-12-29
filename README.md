@@ -4,6 +4,7 @@ Interactive Brokers (**IBKR**) `GBP.HKD` spot FX buy calculator web app — calc
 
 ## Features
 
+- **Real-Time `GBP.HKD` Chart**: Embedded live TradingView chart (`FX_IDC:GBPHKD`) right at the top of the page, with one-click switching between **Area Trend (`走勢圖`)** and **Advanced Candlestick (`專業 K 線`)**, collapse/expand toggle, and automatic Dark/Light theme and `zh-HK`/`EN` locale synchronization.
 - **IBKR `GBP.HKD` Order Alignment**:
   - **IBKR Manual Spot FX (Tiered)**: Defaults to **Tier I (`0.20 bps` × Trade Value, `USD 2.00` minimum per order)** with adjustable `USD.HKD` conversion rate and quick presets for Tiers I–IV (`0.20` / `0.15` / `0.10` / `0.08 bps`).
   - **IBKR Auto FX**: Estimates automatic currency conversion markup (`0.03%` / `3 bps`, no separate USD 2 minimum).

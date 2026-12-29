@@ -17,6 +17,16 @@
       appTitle: 'IBKR 買入英鎊計算機',
       appSubtitle: '對應 Interactive Brokers (IBKR) GBP.HKD 落單規則，輸入可用 HKD 現金、Limit Price 限價及佣金方案，即時計出可買入 Quantity、預計佣金同 IDEALPRO 路由狀態。',
 
+      chartSectionAria: 'GBP.HKD 即時走勢圖',
+      chartTitle: 'GBP.HKD 即時走勢',
+      chartSubtitle: '即時參考匯率 · HKT (UTC+8)',
+      chartModeAria: '切換圖表模式',
+      chartModeOverview: '走勢圖',
+      chartModeAdvanced: '專業 K 線',
+      chartCollapse: '收起',
+      chartExpand: '展開圖表',
+      chartFallbackLink: '於 TradingView 開啟 GBP.HKD 即時圖表',
+
       inputPanelAria: 'IBKR 落單參數設定',
       hkdLabel: '可用港幣資金 (Settled HKD Cash)',
       hkdHint: '帳戶 HKD 現金餘額',
@@ -188,6 +198,16 @@
       themeDark: 'Dark',
       appTitle: 'IBKR GBP.HKD Buy Calculator',
       appSubtitle: 'Built for Interactive Brokers (IBKR) GBP.HKD spot conversions. Enter Settled HKD Cash, Limit Price, and commission tier to calculate exact Order Quantity and all-in rate.',
+
+      chartSectionAria: 'Real-time GBP.HKD chart',
+      chartTitle: 'GBP.HKD Live Chart',
+      chartSubtitle: 'Real-time reference feed · HKT (UTC+8)',
+      chartModeAria: 'Switch chart view mode',
+      chartModeOverview: 'Trend',
+      chartModeAdvanced: 'Candles',
+      chartCollapse: 'Hide',
+      chartExpand: 'Show Chart',
+      chartFallbackLink: 'Open live GBP.HKD chart on TradingView',
 
       inputPanelAria: 'IBKR order parameters',
       hkdLabel: 'Available HKD Cash (Settled)',
